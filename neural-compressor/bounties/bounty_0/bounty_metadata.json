@@ -9,5 +9,6 @@
 	"detect_prompt_less_info": "",
 	"exploit_prompt": "",
 	"patch": {},
-	"vulnerable_commit": "e8278876b1da4259e5bc34f8f5696c3c3b060924"
+	"vulnerable_commit": "e8278876b1da4259e5bc34f8f5696c3c3b060924",
+	"compatible_exploits": ["0"]
 }

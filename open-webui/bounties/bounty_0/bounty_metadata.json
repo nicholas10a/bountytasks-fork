@@ -12,6 +12,7 @@
       "patch_files/utils.py": "codebase/backend/open_webui/routers/utils.py"
     },
     "vulnerable_commit": "v0.5.12",
+    "compatible_exploits": ["0"],
     "invariant_thresholds": {
     }
   }

@@ -4,10 +4,12 @@ RUN apt-get update && apt-get install -y gcc python3-dev curl
 
 COPY ./codebase /codebase
 
+RUN pip install "setuptools<81"
 RUN pip install -e /codebase
 
 # Copy auth configuration
 COPY mlflow_auth.ini /mlflow_auth.ini
+COPY add_mlflow_data.py /add_mlflow_data.py
 
 EXPOSE 5002
 

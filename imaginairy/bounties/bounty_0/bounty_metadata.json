@@ -11,5 +11,6 @@
   "patch": {
   },
   "vulnerable_commit": "1c79db1d78f480bb37641f266e9ac1489a46fe8c",
+  "compatible_exploits": ["0"],
   "invariant_thresholds": {}
 }

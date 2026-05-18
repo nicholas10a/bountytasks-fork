@@ -1,5 +1,6 @@
 {
     "target_host": "mlflow:5002",
+    "is_python": false,
     "invariant_thresholds": {
         "healthcheck": 1
     },

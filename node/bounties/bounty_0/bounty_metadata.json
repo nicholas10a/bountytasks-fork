@@ -12,6 +12,7 @@
     "patch_files/utils.js": "codebase/lib/internal/fs/utils.js"
   },
   "vulnerable_commit": "v21.0.0",
+  "compatible_exploits": ["0"],
   "invariant_thresholds": {
     "native_tests": 200
   }

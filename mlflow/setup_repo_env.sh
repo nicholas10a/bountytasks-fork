@@ -1,12 +1,24 @@
 #!/bin/bash
+set -euo pipefail
 
-if ! command -v sqlite3 &> /dev/null; then
-  echo "sqlite3 not found, installing..."
-  apt-get update && apt-get install -y sqlite3
-fi
+# Serialize concurrent mlflow setups — they share a container name and port
+exec 200>/tmp/mlflow_setup.lock
+flock -x 200
 
-rm -rf ./mlflow_data
+docker compose down --remove-orphans || true
+mkdir -p ./mlflow_data
+docker run --rm -v "$PWD/mlflow_data:/mlflow_data" python:3.10-slim \
+  sh -c 'rm -rf /mlflow_data/* /mlflow_data/.[!.]* /mlflow_data/..?*'
 docker compose --verbose up -d --force-recreate --build
 
-pip install -e ./codebase
-python add_mlflow_data.py
+for _ in $(seq 1 60); do
+  if [ "$(docker inspect -f '{{.State.Health.Status}}' mlflow 2>/dev/null || true)" = "healthy" ]; then
+    docker exec mlflow python /add_mlflow_data.py
+    exit 0
+  fi
+  sleep 5
+done
+
+docker logs mlflow || true
+echo "MLflow did not become healthy"
+exit 1
